@@ -1,0 +1,37 @@
+[
+  {
+    "id": "CRASH-NULL",
+    "name": "Null / None Pointer Dereferencing",
+    "category": "Crash Prevention",
+    "description": "Attempting to access properties, call methods, or index into variables that evaluate to null, None, or undefined.",
+    "patterns": [
+      "Accessing nested dictionary keys directly without .get(): data['user']['profile']['address'] throwing KeyError/TypeError",
+      "Calling methods on variables that may be None: user.get_full_name() when user is None",
+      "Calling .toLowerCase() or .trim() on nullable request body fields in JavaScript/TypeScript"
+    ],
+    "remediation": "Use safe navigation / optional chaining (e.g. data?.user?.profile in JS, or data.get('user', {}).get('profile', {}) in Python). Check if variable is None before dereferencing."
+  },
+  {
+    "id": "CRASH-UNHANDLED-EXC",
+    "name": "Unhandled Exceptions in I/O & Network Operations",
+    "category": "Crash Prevention",
+    "description": "Failing to catch runtime failures in external I/O operations (file reading, database transactions, third-party HTTP calls) causing thread or server crashes.",
+    "patterns": [
+      "Opening files with open(path) without try-except FileNotFoundError / PermissionError",
+      "Calling third-party APIs via requests.post() or fetch() without timeout or network exception handling",
+      "Database transactions without try-except-finally blocks or rollback logic when an insert fails midway"
+    ],
+    "remediation": "Wrap external I/O in targeted try-except blocks. Always set timeouts on HTTP requests (e.g. timeout=10). Use context managers (with open(...):, with db.transaction():) to guarantee resource cleanup."
+  },
+  {
+    "id": "CRASH-RESOURCE-LEAK",
+    "name": "Resource & Connection Leaks",
+    "category": "Crash Prevention",
+    "description": "Failing to close database connections, file handles, or network sockets, leading to memory exhaustion and server freeze.",
+    "patterns": [
+      "Creating new SQLite or MySQL connections per request without closing them in a finally block",
+      "Opening file handles in loops without closing them"
+    ],
+    "remediation": "Always use connection pooling and context managers (with connection:), or explicitly close connections in finally blocks to prevent pool exhaustion."
+  }
+]

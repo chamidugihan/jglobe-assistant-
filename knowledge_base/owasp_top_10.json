@@ -1,0 +1,78 @@
+[
+  {
+    "id": "OWASP-A01",
+    "name": "Broken Access Control",
+    "category": "Web Security",
+    "description": "Restrictions on what authenticated users are allowed to do are not properly enforced. Attackers can exploit these flaws to access unauthorized functionality or data, such as viewing other users' accounts, sensitive files, or elevating privileges.",
+    "patterns": [
+      "Missing authorization check on sensitive endpoints",
+      "Insecure Direct Object References (IDOR): using raw user_id or account_id from request params without verifying ownership",
+      "Overly permissive CORS headers (e.g. Access-Control-Allow-Origin: *) on authenticated APIs",
+      "Forced browsing to admin URLs without role verification"
+    ],
+    "remediation": "Deny by default. Enforce server-side role-based access control (RBAC) on every endpoint. Do not rely on client-side role checks. Ensure ownership validation: verify that the requesting user owns the requested record."
+  },
+  {
+    "id": "OWASP-A02",
+    "name": "Cryptographic Failures (Sensitive Data Exposure)",
+    "category": "Web Security",
+    "description": "Failures related to cryptography which often lead to sensitive data exposure. Includes transmitting data in clear text, using weak or deprecated cryptographic algorithms, and hardcoding secrets in code.",
+    "patterns": [
+      "Hardcoded API keys, JWT secrets, passwords, or private keys directly in source code",
+      "Using MD5 or SHA1 for password hashing instead of Argon2, Bcrypt, or PBKDF2",
+      "Storing credit card numbers, passwords, or PII unencrypted in database columns",
+      "Using weak pseudo-random number generators (e.g. standard random instead of secrets / crypto.randomBytes) for tokens"
+    ],
+    "remediation": "Never commit secrets to code; use environment variables. Hash passwords with bcrypt or argon2id with work factor >= 12. Use AES-256-GCM for symmetric data encryption at rest."
+  },
+  {
+    "id": "OWASP-A03",
+    "name": "Injection (SQLi, Command Injection, XSS)",
+    "category": "Web Security",
+    "description": "User-supplied data is not validated, filtered, or sanitized by the application before being concatenated into database queries, system commands, or HTML outputs.",
+    "patterns": [
+      "Direct string concatenation or f-strings in SQL queries: e.g. cursor.execute(f'SELECT * FROM users WHERE email = {email}')",
+      "Executing raw shell commands with user inputs using os.system(), subprocess.Popen(..., shell=True), or eval()",
+      "Reflecting raw user input into HTML responses without context-aware escaping (Cross-Site Scripting - XSS)",
+      "Unsanitized user queries passed into LDAP, NoSQL, or XPath engines"
+    ],
+    "remediation": "Always use parameterized queries / prepared statements (e.g. cursor.execute('SELECT * FROM users WHERE email = ?', (email,))). Never pass shell=True with user variables. Use template engines with auto-escaping enabled."
+  },
+  {
+    "id": "OWASP-A04",
+    "name": "Insecure Design & Lack of Rate Limiting",
+    "category": "Web Security",
+    "description": "Flaws stemming from missing architecture-level defense mechanisms, such as lack of anti-automation, rate limiting, and business logic validation.",
+    "patterns": [
+      "Login, password reset, or OTP endpoints without rate limiting (enables brute-force credential stuffing)",
+      "Price or discount calculation performed on client-side and accepted by backend without recalculation",
+      "Unlimited file upload size allowing denial-of-service via storage exhaustion"
+    ],
+    "remediation": "Implement IP and account-based rate limiting on sensitive routes. Validate all financial calculations, discounts, and inventory logic strictly server-side."
+  },
+  {
+    "id": "OWASP-A05",
+    "name": "Security Misconfiguration",
+    "category": "Web Security",
+    "description": "Missing appropriate security hardening across application stacks, including enabling debug mode in production, verbose stack traces exposed to clients, and default accounts.",
+    "patterns": [
+      "Debug mode enabled in production (e.g. DEBUG = True in Django/Flask, app.use(errorhandler()))",
+      "Exposing full internal stack traces and database schema errors in HTTP responses",
+      "Missing security headers: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security"
+    ],
+    "remediation": "Disable debug mode in production. Return generic error messages to clients while logging detailed traces internally. Set security headers (Helmet / CSP / HSTS)."
+  },
+  {
+    "id": "OWASP-A07",
+    "name": "Identification & Authentication Failures",
+    "category": "Web Security",
+    "description": "Confirmation of the user's identity, authentication, and session management are not handled securely.",
+    "patterns": [
+      "Permitting weak passwords without complexity or length enforcement",
+      "Session fixation or storing session tokens in localStorage (vulnerable to XSS)",
+      "JWT tokens without expiration (exp) or signed with 'none' algorithm",
+      "Missing session invalidation upon user logout"
+    ],
+    "remediation": "Store auth tokens in secure, HttpOnly, SameSite=Strict cookies. Require minimum 8-12 character passwords. Enforce token expiration and refresh token rotation."
+  }
+]

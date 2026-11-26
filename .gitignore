@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.bak
+.ipynb_checkpoints/
+*.log
+cloudflared.exe
+temp_video_cache/
+.gradio/
+current_share_url.txt

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "SOLID-SRP",
+    "name": "Single Responsibility Principle (SRP)",
+    "category": "Clean Code & OOP",
+    "description": "A class or function should have one, and only one, reason to change. Functions should do one thing and do it well.",
+    "patterns": [
+      "God objects or mammoth functions (> 60-100 lines) handling business logic, database queries, and HTTP formatting in one block",
+      "Mixing payment processing, email notification, and invoice generation inside a single controller function"
+    ],
+    "remediation": "Decompose large functions into smaller single-purpose functions. Extract business domain logic into service classes, data access into repositories, and view logic into controllers/templates."
+  },
+  {
+    "id": "SOLID-OCP",
+    "name": "Open/Closed Principle (OCP)",
+    "category": "Clean Code & OOP",
+    "description": "Software entities (classes, modules, functions) should be open for extension, but closed for modification.",
+    "patterns": [
+      "Giant if-elif-else or switch statements checking payment types (Cash, Card, QR, Crypto) across multiple files",
+      "Modifying core checkout code every time a new payment or discount method is added"
+    ],
+    "remediation": "Use polymorphism or the Strategy/Factory pattern. Define an abstract interface/base class (e.g. PaymentProcessor) and implement concrete subclasses (CashPayment, CardPayment) without modifying existing code."
+  },
+  {
+    "id": "SOLID-DIP",
+    "name": "Dependency Inversion Principle (DIP)",
+    "category": "Clean Code & OOP",
+    "description": "High-level modules should not depend on low-level modules; both should depend on abstractions.",
+    "patterns": [
+      "Hardcoding database connection instances or third-party client instantiations directly inside business logic classes",
+      "Direct tight coupling between controllers and specific database engines (e.g. SQLite, MySQL)"
+    ],
+    "remediation": "Use Dependency Injection (DI). Pass abstractions or interfaces to constructors or function arguments, decoupling the core logic from specific infrastructure libraries."
+  },
+  {
+    "id": "PATTERN-REPO",
+    "name": "Repository Pattern",
+    "category": "Clean Code & OOP",
+    "description": "Separates the business logic layer from the data persistence layer by providing a collection-like interface for accessing domain objects.",
+    "patterns": [
+      "Raw SQL queries scattered across UI routes, endpoints, and utility functions",
+      "Database schema changes requiring edits in dozens of different controller files"
+    ],
+    "remediation": "Create dedicated Repository classes (e.g. OrderRepository, UserRepository) that encapsulate all CRUD operations and queries, presenting clean methods (e.g. find_by_id, save, list_active) to the service layer."
+  },
+  {
+    "id": "CLEAN-DRY",
+    "name": "DRY (Don't Repeat Yourself) & Code Duplication",
+    "category": "Clean Code & OOP",
+    "description": "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system.",
+    "patterns": [
+      "Duplicate validation logic copied and pasted across multiple route handlers",
+      "Duplicate price, tax, or discount calculation formulas repeated in different modules"
+    ],
+    "remediation": "Extract repeated logic into centralized helper functions or middleware, eliminating redundant duplication."
+  }
+]
